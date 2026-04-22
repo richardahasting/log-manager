@@ -1,0 +1,54 @@
+# Log Management Configuration
+# Format: path | strategy | param1 | param2
+#
+# Strategies:
+#   truncate | max_lines       - Keep only last N lines, remove older
+#   rotate   | max_age | keep  - Compress old files (max_age in days), keep N versions
+#   ignore                     - Skip this log file
+#
+# Examples:
+#   /path/to/file.log | truncate | 5000
+#   /path/to/file.log | rotate | 7 | 10
+#   /path/to/*.log    | rotate | 30 | 5
+
+# Messenger logs
+/Users/richard/logs/messenger.log | truncate | 10000
+/Users/richard/Library/Logs/messenger.log | truncate | 10000
+/Users/richard/Library/Logs/messenger-gemma-large.log | rotate | 30 | 5
+
+# Agent mesh logs
+/Users/richard/projects/agent-mesh/logs/launchd.log | truncate | 5000
+/Users/richard/projects/agent-mesh/logs/macmini-daemon.log | truncate | 5000
+/Users/richard/projects/agent-mesh/logs/macbook-air.log | truncate | 5000
+/Users/richard/projects/agent-mesh/logs/macmini.log | truncate | 5000
+
+# Production schwab-trading-assistant logs
+/Users/richard/production/schwab-trading-assistant/logs/web.log | rotate | 30 | 10
+/Users/richard/production/schwab-trading-assistant/logs/web-error.log | rotate | 30 | 10
+/Users/richard/production/schwab-trading-assistant/logs/error.log | rotate | 30 | 10
+/Users/richard/production/schwab-trading-assistant/logs/sync.log | rotate | 30 | 10
+/Users/richard/production/schwab-trading-assistant/logs/collector.log | rotate | 30 | 10
+/Users/richard/production/schwab-trading-assistant/logs/combined.log | rotate | 30 | 10
+/Users/richard/production/schwab-trading-assistant/logs/paper-trading.log | rotate | 30 | 10
+/Users/richard/production/schwab-trading-assistant/logs/email.log | rotate | 30 | 10
+/Users/richard/production/schwab-trading-assistant/logs/reports.log | rotate | 30 | 10
+
+# Project options logs
+/Users/richard/projects/options/logs/collector.log | rotate | 30 | 10
+/Users/richard/projects/options/logs/error.log | rotate | 30 | 10
+/Users/richard/projects/options/logs/collector-error.log | rotate | 30 | 10
+/Users/richard/projects/options/logs/sync.log | rotate | 30 | 10
+/Users/richard/projects/options/logs/combined.log | rotate | 30 | 10
+/Users/richard/projects/options/logs/email.log | rotate | 30 | 10
+/Users/richard/projects/options/logs/reports.log | rotate | 30 | 10
+
+# System watchdog logs
+/Users/richard/projects/system-watchdog/logs/Richards-MacBook-Air.log | truncate | 5000
+
+# Library logs (system services)
+/Users/richard/Library/Logs/openbrain-tunnel.log | truncate | 5000
+/Users/richard/Library/Logs/openbrain-tunnel-error.log | truncate | 5000
+/Users/richard/Library/Logs/warp.log | truncate | 10000
+
+# Local application logs
+/Users/richard/.pgadmin/pgadmin4.log | rotate | 30 | 5
